@@ -14,16 +14,13 @@
 """
 
 import asyncio
-import os
 import sys
 
-# 현재 디렉토리를 Python path에 추가
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bot import main
 
 
 def run_normal():
     """일반 모드로 봇 실행"""
-    from bot import main
 
     print("=" * 50)
     print("🤖 알리미 텔레그램 봇을 시작합니다...")
