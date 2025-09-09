@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-북촌알리미 텔레그램 봇 실행 스크립트
-매일 오전 10시에 SITE_URL을 크롤링하여 등록된 사용자들에게 메시지를 전송합니다.
+알리미 텔레그램 봇 실행 스크립트
+매일 정해진 시각에 SITE_URL을 크롤링하여 등록된 사용자들에게 메시지를 전송합니다.
 
 사용법:
 1. .env 파일에 BOT_API_TOKEN과 SITE_URL을 설정하세요
@@ -11,8 +11,8 @@
 명령어:
 /start - 봇 구독 시작
 /stop - 봇 구독 해지
-/test - 크롤링 테스트
-/users - 등록된 사용자 수 확인
+/today - 오늘의 데이터 수동 요청
+/help - 도움말 표시
 """
 
 import argparse
@@ -46,7 +46,7 @@ class BotRestartHandler(FileSystemEventHandler):
         os.system("cls" if os.name == "nt" else "clear")
 
         print("=" * 60)
-        print("🤖 북촌알리미 텔레그램 봇 (파일 감시 모드)")
+        print("🤖 알리미 텔레그램 봇 (파일 감시 모드)")
         print("📅 매일 오전 10시에 자동으로 크롤링 및 메시지 전송")
         print("👁️  Python 파일 변경 시 자동 재시작")
         print("⚡ 봇을 중단하려면 Ctrl+C를 누르세요")
@@ -195,7 +195,7 @@ def run_normal():
     from bot import main
 
     print("=" * 50)
-    print("🤖 북촌알리미 텔레그램 봇을 시작합니다...")
+    print("🤖 알리미 텔레그램 봇을 시작합니다...")
     print("📅 매일 오전 10시에 자동으로 크롤링 및 메시지 전송")
     print("⚡ 봇을 중단하려면 Ctrl+C를 누르세요")
     print("🔍 디버깅: 'd' 입력 시 즉시 크롤링, 'h' 입력 시 도움말")
@@ -215,7 +215,7 @@ def run_normal():
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="북촌알리미 텔레그램 봇")
+    parser = argparse.ArgumentParser(description="알리미 텔레그램 봇")
     parser.add_argument("--watch", action="store_true", help="파일 변경 시 자동 재시작")
 
     args = parser.parse_args()

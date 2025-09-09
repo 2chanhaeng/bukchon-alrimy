@@ -1,11 +1,11 @@
 import asyncio
 import logging
 import threading
-import time
 
 import schedule
 
 from bot import daily_crawl_and_send
+from env import SCHEDULE_TIME
 
 logging.basicConfig(level=logging.INFO)
 
@@ -22,13 +22,11 @@ def run_async_job():
 
 
 def setup_scheduler():
-    """매일 오전 10시에 크롤링 및 메시지 전송 스케줄 설정"""
-    schedule.every().day.at("10:00").do(run_async_job)
-    logging.info("스케줄러가 설정되었습니다. 매일 오전 10시에 실행됩니다.")
+    """매일 SCHEDULE_TIME에 크롤링 및 메시지 전송 스케줄 설정"""
+    schedule.every().day.at(SCHEDULE_TIME).do(run_async_job)
+    logging.info(f"스케줄러가 설정되었습니다. 매일 {SCHEDULE_TIME}에 실행됩니다.")
 
-    while True:
-        schedule.run_pending()
-        time.sleep(60)  # 1분마다 체크
+    schedule.run_pending()
 
 
 def start_scheduler_thread():
