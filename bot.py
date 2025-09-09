@@ -158,13 +158,19 @@ async def daily_crawl_and_send():
 
 async def main():
     # 스케줄러 시작
-    from scheduler import start_scheduler_thread
+    from scheduler import setup_scheduler
 
-    start_scheduler_thread()
+    scheduler = setup_scheduler()
+    scheduler.start()
+    logging.info("APScheduler가 시작되었습니다.")
 
     # 봇 시작
     logging.info("봇이 시작되었습니다...")
-    await dp.start_polling(bot)
+    try:
+        await dp.start_polling(bot)
+    finally:
+        scheduler.shutdown()
+        logging.info("스케줄러가 종료되었습니다.")
 
 
 if __name__ == "__main__":
