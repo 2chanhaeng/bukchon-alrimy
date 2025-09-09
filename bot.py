@@ -79,9 +79,16 @@ async def today_handler(message: Message):
     user_id = message.from_user.id
 
     try:
-        await message.reply("🔄 오늘의 데이터를 가져오는 중...")
-        content = await load_cache()
-        await send_data(user_id, content)
+        # 1초 내에 데이터를 가져올 수 있는지 확인
+        try:
+            content = await asyncio.wait_for(load_cache(), timeout=1.0)
+            # 1초 이내에 가져온 경우 바로 전송
+            await message.reply_media_group(media=build_message(content))
+        except asyncio.TimeoutError:
+            # 1초 이상 걸리는 경우 진행 상황 알림 후 데이터 전송
+            await message.reply("🔄 오늘의 데이터를 가져오는 중...")
+            content = await load_cache()
+            await send_data(user_id, content)
     except NotFoundTodayData:
         await message.reply(
             "⚠️ 오늘의 글이 아직 올라오지 않은 것 같습니다.\n"
