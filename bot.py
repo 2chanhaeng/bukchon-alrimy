@@ -144,6 +144,7 @@ async def daily_crawl_and_send():
             logging.info("오늘은 일요일입니다. 크롤링 및 전송 작업을 건너뜁니다.")
             return
         logging.info("일일 크롤링 및 전송 작업 시작")
+        await refresh_cache()
         await send_to_all_users(notice_if_saturday(await load_cache()))
         logging.info("일일 작업 완료")
     except NotFoundTodayData as e:
